@@ -1,8 +1,8 @@
 # Reglas para Claude en este repositorio
 
 Este repositorio contiene **Rumbo**, la app de finanzas personales de Joaquín: muestra a dónde lo llevan sus ingresos y
-gastos actuales. Es un sistema de Foundry (`/Users/joaquin/Proyectos/foundry`); sus trabajos se llevan con `/trabajo`.
-Las reglas de este archivo mandan sobre las de Foundry dentro de este repo.
+gastos actuales. Es un sistema de Solo (`/Users/joaquin/Proyectos/solo`); sus trabajos se llevan con `/work`.
+Sobre el código y los datos mandan las reglas de este archivo; sobre el proceso (quién aprueba, merge, publicar) manda Solo.
 
 ## Al empezar
 
@@ -41,7 +41,8 @@ Las reglas de este archivo mandan sobre las de Foundry dentro de este repo.
 
 ## Dinero y datos
 
-- Todo cambio que toque cálculos de dinero, cantidades o datos guardados es **Crisol**.
+- Todo cambio que toque cálculos de dinero, cantidades o datos guardados es **crítico**: auditoría con ensayo de la app y
+  respaldo verificado antes de migrar.
 - Los datos viven en la base de Rumbo en el VPS de Akhana, por correo de Access (`docs/DOMINIO.md`). Son privados:
   solo los lee la persona. El servidor guarda cada documento tal cual y no interpreta montos.
 - Ningún campo guardado se renombra, borra ni cambia de tipo sin plan de migración, respaldo previo y verificación.
@@ -50,7 +51,7 @@ Las reglas de este archivo mandan sobre las de Foundry dentro de este repo.
 ## Publicar
 
 - Producción: https://rumbo.jviscafe.com, en el VPS de Akhana, aislado de Akhana (`docs/DESPLIEGUE.md`).
-- Se publica con el sí de Joaquín creando un tag `vX.Y.Z` en `main`: si pasan los cinco trabajos del CI (`tipos`,
+- Se publica creando un tag `vX.Y.Z` en `main` (con Solo, lo hace el trabajo con destino `produccion`): si pasan los cinco trabajos del CI (`tipos`,
   `unitarias`, `servidor`, `e2e` y `lighthouse`), el CI mueve `production` y el VPS la despliega sola, con respaldo
   previo y vuelta atrás.
 - En el VPS los agentes no entran como root: lo que requiera root lo corre Joaquín, cada comando con su sí. Nada de
